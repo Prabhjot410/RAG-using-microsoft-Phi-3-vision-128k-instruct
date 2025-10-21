@@ -47,3 +47,21 @@ Optional (for GPU acceleration):
 from your_module import build_index, PDF_PATH, jina_model
 
 client, coll, all_docs, images = build_index(PDF_PATH)
+```
+### 2. Retrieve relevant text and images
+```python
+from your_module import retrieve_similar_multimodal
+
+query = "Explain the Transformer architecture"
+retrieved_texts, retrieved_images = retrieve_similar_multimodal(
+    query, jina_model, coll, top_k=3, all_images=images
+)
+context = "\n\n".join(retrieved_texts)
+```
+### 3. Generate a response
+```python
+from your_module import generate_response
+
+answer = generate_response(context, query, images=retrieved_images)
+print(answer)
+```
